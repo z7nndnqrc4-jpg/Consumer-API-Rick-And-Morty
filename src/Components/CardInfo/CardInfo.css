@@ -1,0 +1,36 @@
+.footer__status-Alive {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: green;
+  box-shadow: 0 0 8px green;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.footer__status-Dead {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: red;
+  box-shadow: 0 0 8px red;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.footer__status-Unknown {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: gray;
+  box-shadow: 0 0 8px gray;
+  animation: pulse 1.5s infinite;
+}

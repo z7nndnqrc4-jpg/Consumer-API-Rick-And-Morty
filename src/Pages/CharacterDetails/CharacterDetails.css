@@ -1,0 +1,36 @@
+.borrar5{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background-color: #edecec;
+}
+.or{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: 20px;
+}
+button{
+  background-color: #40ff00dc;
+  color: rgb(0, 0, 0);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.ContainerPages{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 80vh;
+
+  background-image: url("../../assets/red\ portal.gif");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}

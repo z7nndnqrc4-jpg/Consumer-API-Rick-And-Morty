@@ -1,0 +1,312 @@
+
+.borrar{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px;
+  padding: 30px;
+  padding-left: 120px;
+  background-color: #edecec;
+}
+
+.containerPage {
+  padding: 1.5rem;
+}
+
+/* ── Barra de búsqueda ── */
+.searchBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+/* Input Spotlight */
+.spotlightInput {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  padding: 10px 18px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.spotlightInput:focus-within {
+  background: rgba(220, 245, 230, 0.72);
+  border-color: rgba(97, 198, 120, 0.55);
+  box-shadow: 0 2px 20px rgba(97, 198, 120, 0.18);
+}
+
+.spotlightInputActive {
+  background: rgba(220, 245, 230, 0.65);
+  border-color: rgba(97, 198, 120, 0.45);
+}
+
+.searchIcon {
+  width: 16px;
+  height: 16px;
+  color: rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.spotlightInput input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  color: #1a1a1a;
+  letter-spacing: -0.01em;
+}
+
+.spotlightInput input::placeholder {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.clearBtn {
+  background: rgba(0, 0, 0, 0.08);
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+  padding: 0;
+}
+
+.clearBtn:hover {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.clearBtn svg {
+  width: 10px;
+  height: 10px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* ── Botón de filtro ── */
+.filterWrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.filterBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              padding 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.25s,
+              border-color 0.25s,
+              box-shadow 0.25s;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.filterBtn:hover {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.filterBtnActive {
+  width: auto;
+  padding: 0 14px 0 10px;
+  background: rgba(220, 245, 230, 0.72);
+  border-color: rgba(97, 198, 120, 0.55);
+  box-shadow: 0 2px 20px rgba(97, 198, 120, 0.18);
+}
+
+.filterIcon {
+  width: 15px;
+  height: 15px;
+  color: rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.filterBtnActive .filterIcon {
+  color: rgba(40, 140, 70, 0.85);
+}
+
+.filterLabel {
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  color: rgba(30, 110, 55, 0.9);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: labelIn 0.2s ease;
+}
+
+@keyframes labelIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Dropdown de filtro ── */
+.filterDropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 8px;
+  min-width: 180px;
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 100;
+  animation: dropIn 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: scale(0.92) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.filterDropdownTitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.3);
+  padding: 4px 10px 8px;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+}
+
+.filterOption {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  color: rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  transition: background 0.12s;
+  letter-spacing: -0.01em;
+}
+
+.filterOption:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.filterOptionActive {
+  background: rgba(97, 198, 120, 0.15);
+  color: rgba(30, 110, 55, 0.95);
+  font-weight: 500;
+}
+
+.filterDivider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.07);
+  margin: 6px 0;
+}
+
+.filterClear {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  color: rgba(180, 50, 50, 0.75);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.filterClear:hover {
+  background: rgba(180, 50, 50, 0.07);
+}
+
+/* ── Cards ── */
+.cardsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.loadingText {
+  text-align: center;
+  color: rgba(0, 0, 0, 0.4);
+  margin-top: 4rem;
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+}
+
+/* ── Paginación ── */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.pageBtn {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.55);
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s, color 0.15s;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.85);
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.pageBtn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.pageActive {
+  background: rgba(220, 245, 230, 0.75);
+  border-color: rgba(97, 198, 120, 0.5);
+  color: rgba(30, 110, 55, 0.95);
+  font-weight: 500;
+}
